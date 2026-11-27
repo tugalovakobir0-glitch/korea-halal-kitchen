@@ -1,0 +1,81 @@
+.home-container {
+  position: relative;
+  width: auto;
+  height: auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #000000;
+  background: radial-gradient(circle at 50% 50%, #121212 0%, #050505 60%, #000000 100%);
+}
+
+.home-container a {
+  text-decoration: none;
+  color: #000000;
+}
+
+.home-container .nav-item a {
+  color: #e3c08d;
+}
+
+.home-container .nav-item a.disabled {
+  color: #898071;
+}
+
+.home-container .navigation-menu {
+  position: relative;
+  z-index: 10000;
+  color: #efefee;
+  font-size: 40px;
+  font-family: monospace;
+}
+
+.home-container .animation-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.home-container .animation-wrapper {
+  position: relative;
+  width: min(620px, 90vw);
+  height: min(620px, 90vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-container .halal-kitchen-animation {
+  position: relative;
+  width: 560px;
+  height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-container .kitchen-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.home-container .arc-title,
+.home-container .arc-subtitle {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.home-container .dancheong-ring-outer,
+.home-container .dancheong-ring-inner,
+.home-container .mandala-frame,
+.home-container .halal-crest,
+.home-container .ttukbaegi-group,
+.home-container .flame {
+  transform-box: fill-box;
+  transform-origin: center;
+}

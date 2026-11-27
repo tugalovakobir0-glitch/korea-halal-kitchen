@@ -1,0 +1,55 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/login.css" />
+
+<body>
+  <form class="login-container" action="/admin/login" METHOD="POST">
+    <div class="login-frame">
+      <div class="login-top">
+        <h1>Korean Halal Kitchen</h1>
+        <span>Enter</span>
+        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
+        <p>
+          Not registered yet?
+          <a href="/admin/signup" style="color: #6440fb">Signup</a>
+        </p>
+      </div>
+      <div class="login-input-frame">
+        <div class="login-input-container">
+          <label>Restaurant *</label>
+          <input
+            type="text"
+            name="memberNick"
+            class="member-nick"
+            placeholder="Username"
+            value=""
+            required
+          />
+        </div>
+        <div class="login-input-container">
+          <label>Password *</label>
+          <input
+            type="password"
+            name="memberPassword"
+            class="member-password"
+            placeholder="Password"
+            value=""
+            required
+          />
+        </div>
+      </div>
+      <button class="login-btn btn" name="login" type="submit">Login</button>
+      <div class="onlayn-kitchen">
+        <a
+          href="https://www.instagram.com/korean_halal.kitchen24?avpt=cGc5c28ybmlyZ3Zt"
+          target="_blank"
+          ><img src="/img/instagram.svg" alt="Instagram"
+        /></a>
+        <a href="#"><img src="/img/facebook.svg" alt="Facebook" /></a>
+        <a href="#"><img src="/img/twitter.svg" alt="Twitter" /></a>
+      </div>
+    </div>
+  </form>
+</body>
+
+<%- include('includes/footer') %>

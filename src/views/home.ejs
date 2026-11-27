@@ -1,0 +1,326 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/home.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.js"></script>
+
+<body>
+  <div class="home-container">
+    <div class="navigation-menu">
+      <ul class="nav justify-content-center">
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link active" href="/admin">Home</a>
+        </li>
+        <% if(!member) { %>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/signup">Signup</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/login">Login</a>
+        </li>
+        <% } else { %>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/product/all">Menu</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/user/all">Users</a>
+        </li>
+        <li
+          class="nav-item"
+          style="cursor: pointer"
+          onclick="return confirm('Do you want to logout?')"
+        >
+          <a class="nav-link" href="/admin/logout">Logout</a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+
+    <div class="animation-frame">
+      <div class="animation-wrapper">
+        <div class="halal-kitchen-animation">
+          <svg
+            class="kitchen-svg"
+            viewBox="0 0 520 520"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Korean Halal Kitchen Animation"
+          >
+            <defs>
+              <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffae34" stop-opacity="0.42" />
+                <stop offset="50%" stop-color="#10b981" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0c2" />
+                <stop offset="50%" stop-color="#f2c97d" />
+                <stop offset="100%" stop-color="#d49b38" />
+              </linearGradient>
+
+              <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a7f3d0" />
+                <stop offset="50%" stop-color="#34d399" />
+                <stop offset="100%" stop-color="#059669" />
+              </linearGradient>
+
+              <linearGradient id="bowlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3d3028" />
+                <stop offset="55%" stop-color="#221914" />
+                <stop offset="100%" stop-color="#120d0a" />
+              </linearGradient>
+
+              <linearGradient id="brothGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c2410c" />
+                <stop offset="50%" stop-color="#fb923c" />
+                <stop offset="100%" stop-color="#ea580c" />
+              </linearGradient>
+
+              <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#f97316" />
+                <stop offset="50%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#fef08a" />
+              </linearGradient>
+
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <path id="topArc" d="M 47 260 A 213 213 0 0 1 473 260" />
+              <path id="bottomArc" d="M 42 260 A 218 218 0 0 0 478 260" />
+            </defs>
+
+            <!-- Background luminous aura -->
+            <circle class="outer-aura" cx="260" cy="260" r="220" fill="url(#auraGlow)" />
+
+            <!-- Outer Korean Dancheong & Halal geometric rings -->
+            <circle
+              class="dancheong-ring-outer"
+              cx="260"
+              cy="260"
+              r="232"
+              fill="none"
+              stroke="url(#goldGrad)"
+              stroke-width="2"
+              stroke-dasharray="6 10"
+              opacity="0.9"
+            />
+            <circle
+              class="dancheong-ring-inner"
+              cx="260"
+              cy="260"
+              r="196"
+              fill="none"
+              stroke="url(#emeraldGrad)"
+              stroke-width="2"
+              stroke-dasharray="28 10 6 10"
+              opacity="0.95"
+            />
+
+            <!-- Curved Korean Halal Kitchen typography -->
+            <text class="arc-title" fill="#fde68a" font-size="13.5" letter-spacing="4.5">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+                • KOREAN HALAL KITCHEN •
+              </textPath>
+            </text>
+            <text class="arc-subtitle" fill="#6ee7b7" font-size="13.5" letter-spacing="3.5">
+              <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+                • 한식 할랄 키친 •
+              </textPath>
+            </text>
+
+            <!-- 8-pointed Rub-el-Hizb / Korean lattice star frame -->
+            <g class="mandala-frame" filter="url(#softGlow)">
+              <rect
+                class="draw-line"
+                x="138"
+                y="138"
+                width="244"
+                height="244"
+                rx="18"
+                fill="none"
+                stroke="url(#goldGrad)"
+                stroke-width="2"
+                opacity="0.9"
+              />
+              <rect
+                class="draw-line"
+                x="138"
+                y="138"
+                width="244"
+                height="244"
+                rx="18"
+                transform="rotate(45 260 260)"
+                fill="none"
+                stroke="url(#emeraldGrad)"
+                stroke-width="2"
+                opacity="0.85"
+              />
+            </g>
+
+            <!-- Four Korean cardinal diamond accents -->
+            <g class="cardinal-gems" fill="url(#goldGrad)" filter="url(#softGlow)">
+              <polygon class="gem" points="260,20 266,28 260,36 254,28" />
+              <polygon class="gem" points="500,260 492,266 484,260 492,254" />
+              <polygon class="gem" points="260,500 266,492 260,484 254,492" />
+              <polygon class="gem" points="20,260 28,266 36,260 28,254" />
+            </g>
+
+            <!-- Halal Crescent Moon & Star Crest -->
+            <g class="halal-crest" filter="url(#softGlow)">
+              <path
+                class="crescent-moon"
+                d="M268 92c-16 0-29 13-29 29s13 29 29 29c6 0 11.6-1.8 16.3-4.9-3.1 1.1-6.5 1.7-10 1.7-16 0-29-13-29-29s13-29 29-29c3.5 0 6.9.6 10 1.7C279.6 93.8 274 92 268 92z"
+                fill="url(#emeraldGrad)"
+                stroke="#fde68a"
+                stroke-width="1.4"
+              />
+              <polygon
+                class="halal-star"
+                points="283,109 286,116 293,116 287.5,120.5 289.5,127 283,123 276.5,127 278.5,120.5 273,116 280,116"
+                fill="url(#goldGrad)"
+              />
+            </g>
+
+            <!-- Rising Aromatic Steam Wisps -->
+            <g class="steam-group" fill="none" stroke-linecap="round" filter="url(#softGlow)">
+              <path
+                class="steam-line"
+                d="M214 252c-10-16 12-30 0-48-8-12-4-24 4-32"
+                stroke="#fef08a"
+                stroke-width="2.4"
+              />
+              <path
+                class="steam-line"
+                d="M240 248c10-18-12-34 2-52 9-11 4-24-3-32"
+                stroke="#6ee7b7"
+                stroke-width="2.6"
+              />
+              <path
+                class="steam-line"
+                d="M262 246c-12-18 14-36-2-56-8-10-2-22 5-30"
+                stroke="#fef08a"
+                stroke-width="2.8"
+              />
+              <path
+                class="steam-line"
+                d="M286 248c10-16-10-32 4-50 8-10 3-22-4-30"
+                stroke="#6ee7b7"
+                stroke-width="2.5"
+              />
+              <path
+                class="steam-line"
+                d="M308 254c-8-14 10-28-2-44-6-9-2-20 4-26"
+                stroke="#fef08a"
+                stroke-width="2.2"
+              />
+            </g>
+
+            <!-- Floating Spice / Ember / Sesame Particles -->
+            <g class="spark-group" filter="url(#softGlow)">
+              <circle class="spark-dot" cx="195" cy="245" r="2.8" fill="#fde68a" />
+              <circle class="spark-dot" cx="225" cy="230" r="2.3" fill="#6ee7b7" />
+              <circle class="spark-dot" cx="252" cy="220" r="3" fill="#fb923c" />
+              <circle class="spark-dot" cx="278" cy="228" r="2.5" fill="#fde68a" />
+              <circle class="spark-dot" cx="315" cy="240" r="2.8" fill="#6ee7b7" />
+              <circle class="spark-dot" cx="332" cy="256" r="2.2" fill="#fb923c" />
+            </g>
+
+            <!-- Korean Hot Stone Bowl (Ttukbaegi) & Wooden Trivet -->
+            <g class="ttukbaegi-group">
+              <!-- Wooden base trivet -->
+              <rect
+                x="182"
+                y="344"
+                width="156"
+                height="9"
+                rx="4.5"
+                fill="#2a1d17"
+                stroke="url(#goldGrad)"
+                stroke-width="1.6"
+              />
+
+              <!-- Stone bowl body -->
+              <path
+                class="draw-line"
+                d="M168 272 C168 322, 206 344, 260 344 C314 344, 352 322, 352 272 Z"
+                fill="url(#bowlGrad)"
+                stroke="url(#goldGrad)"
+                stroke-width="2.4"
+              />
+
+              <!-- Decorative Korean band on bowl -->
+              <path
+                d="M180 295 Q260 310 340 295"
+                fill="none"
+                stroke="url(#emeraldGrad)"
+                stroke-width="2"
+                stroke-dasharray="5 5"
+                opacity="0.95"
+              />
+
+              <!-- Bowl rim & savory broth -->
+              <ellipse
+                cx="260"
+                cy="272"
+                rx="92"
+                ry="18"
+                fill="url(#brothGrad)"
+                stroke="url(#goldGrad)"
+                stroke-width="2.4"
+              />
+              <ellipse
+                class="broth-ripple"
+                cx="260"
+                cy="272"
+                rx="66"
+                ry="11"
+                fill="none"
+                stroke="#fef08a"
+                stroke-width="1.3"
+                opacity="0.75"
+              />
+              <!-- Garnish accents in bowl -->
+              <circle cx="242" cy="272" r="4.2" fill="#6ee7b7" />
+              <circle cx="268" cy="270" r="5.5" fill="#fef08a" />
+              <circle cx="284" cy="274" r="3.4" fill="#fde68a" />
+            </g>
+
+            <!-- Korean Chopsticks (Jeotgarak) -->
+            <g class="chopsticks-group" stroke="url(#goldGrad)" stroke-linecap="round" filter="url(#softGlow)">
+              <line x1="234" y1="274" x2="386" y2="218" stroke-width="3.6" />
+              <line x1="246" y1="278" x2="394" y2="232" stroke-width="3.6" />
+            </g>
+
+            <!-- Warm Hearth Flames under Ttukbaegi -->
+            <g class="hearth-flames" filter="url(#softGlow)">
+              <path
+                class="flame flame-1"
+                d="M226 374c-6-9 0-20 6-26 3 8 9 11 7 21-1 4-5 7-13 5z"
+                fill="url(#flameGrad)"
+              />
+              <path
+                class="flame flame-2"
+                d="M254 378c-8-12-1-27 8-35 4 11 12 15 9 29-2 6-8 9-17 6z"
+                fill="url(#flameGrad)"
+              />
+              <path
+                class="flame flame-3"
+                d="M286 374c-6-9 0-20 6-26 3 8 9 11 7 21-1 4-5 7-13 5z"
+                fill="url(#flameGrad)"
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="/js/home.js"></script>
+</body>
+
+<%- include('includes/footer') %>
